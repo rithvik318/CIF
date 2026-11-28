@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.local
+npm-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Uploaded / generated files (keep folder structure via .gitkeep, ignore contents)
+storage/**/*
+!storage/**/.gitkeep
+temp/**/*
+!temp/.gitkeep
+.DS_Store
+
+# local test DB creds
+.env.test
+storage_test/
+tmp_uploads_test/

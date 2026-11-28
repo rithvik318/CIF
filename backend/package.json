@@ -1,0 +1,52 @@
+{
+  "name": "cif-portal-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the CIF Management Portal, IIT Guwahati.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node src/db/migrate.js",
+    "test:reset": "cross-env NODE_ENV=test STORAGE_ROOT=./storage_test TEMP_DIR=./tmp_uploads_test MAIL_HOST= JWT_SECRET=test-access-secret-0123456789abcdef JWT_REFRESH_SECRET=test-refresh-secret-0123456789abcd CORS_ORIGIN=http://localhost:5173 CLIENT_URL=http://localhost:5173 node --env-file-if-exists=.env.test tests/reset-db.js",
+    "pretest": "cross-env NODE_ENV=test STORAGE_ROOT=./storage_test TEMP_DIR=./tmp_uploads_test MAIL_HOST= JWT_SECRET=test-access-secret-0123456789abcdef JWT_REFRESH_SECRET=test-refresh-secret-0123456789abcd CORS_ORIGIN=http://localhost:5173 CLIENT_URL=http://localhost:5173 node --env-file-if-exists=.env.test tests/reset-db.js",
+    "test": "cross-env NODE_ENV=test STORAGE_ROOT=./storage_test TEMP_DIR=./tmp_uploads_test MAIL_HOST= JWT_SECRET=test-access-secret-0123456789abcdef JWT_REFRESH_SECRET=test-refresh-secret-0123456789abcd CORS_ORIGIN=http://localhost:5173 CLIENT_URL=http://localhost:5173 node --env-file-if-exists=.env.test --test --test-concurrency=1 \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cif",
+    "iitg",
+    "express",
+    "mysql"
+  ],
+  "author": "CIF Portal Team",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.12.1",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0",
+    "nodemailer": "^10.0.13",
+    "pdfkit": "^0.15.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.3.0"
+  },
+  "overrides": {
+    "qs": "6.16.0",
+    "brace-expansion": "5.0.12"
+  }
+}

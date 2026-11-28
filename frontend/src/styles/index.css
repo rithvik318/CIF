@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-navy;
+  }
+
+  /* Visible keyboard focus for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-iitblue ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  /* Gold underline accent used beneath section headings (brand signature) */
+  .accent-underline::after {
+    content: '';
+    @apply mt-3 block h-1 w-12 rounded-full bg-gold;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 after:bg-gold after:transition-all hover:after:w-full;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Government-style vertical auto-scroll ticker (announcements) */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker-scroll 24s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  .ticker {
+    overflow-y: auto;
+  }
+}
+
+/* Thin, branded scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ---- Premium design-system utilities (Phase 5) ---- */
+@layer components {
+  .glass {
+    @apply border border-white/20 bg-white/10 backdrop-blur-md;
+  }
+  .glass-dark {
+    @apply border border-white/10 bg-navy/60 backdrop-blur-md;
+  }
+  .card-surface {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition duration-300;
+  }
+  .card-surface:hover {
+    @apply -translate-y-1 shadow-card-hover;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-iitblue;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-iitblue to-navy bg-clip-text text-transparent;
+  }
+  .gradient-gold {
+    @apply bg-gradient-to-r from-gold-dark to-gold bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .container-wide {
+    @apply mx-auto w-full max-w-container-wide px-4 sm:px-6 lg:px-8;
+  }
+  /* shimmer sweep used by premium skeletons */
+  .skeleton {
+    @apply relative overflow-hidden bg-slate-100;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+/* Horizontal carousel: hide the scrollbar but keep scrollability. */
+.hscroll-hide { scrollbar-width: none; -ms-overflow-style: none; }
+.hscroll-hide::-webkit-scrollbar { display: none; }
